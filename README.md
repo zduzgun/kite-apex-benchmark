@@ -39,6 +39,19 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 | [Paired results](source-data/Matched-effects.csv) and [changes in outcomes](source-data/Transitions.csv) | Receptor-cluster bootstrap estimates and gains or losses |
 | [Blind checks](source-data/Blind-checks.csv) and [torsion groups](source-data/TOC-torsion-success.csv) | Physical validity and performance by ligand flexibility |
 
+## Recompute the main table and plots
+
+The [v2026.12.13 release](https://github.com/zduzgun/kite-apex-benchmark/releases/tag/v2026.12.13) preserves the 42-file numerical supplement. This branch adds case-level comparator tables and two scripts. To reconstruct the 13 rows of Table 1 and plot the main outcomes from the repository root, use Python 3.12.
+
+```sh
+python -m pip install -r requirements-plots.txt
+python figures.py
+```
+
+The script runs [analysis.py](analysis.py), verifies the Top1 and joint counts against the manuscript and writes results/endpoints.csv, results/by-torsions.csv, a PDF and eight PNGs. These are numerical reconstructions of selected panels. The charts use new layouts. See [comparator definitions](comparators/README.md) and [checksums](ANALYSIS-SHA256.txt).
+
+The companion Zenodo deposit has reserved DOI `10.5281/zenodo.25160840`. **The deposit is still a draft.** It holds the frozen F_Bench input panel, separate crystal references and 5,419,911 pose records across the generator, Apex+ and paired CPU experiments. Its kit supports archive checks, masked ranking replay and RMSD and PoseBusters checks from SDF files. The separate docking engines, weights and full upstream preparation environments are outside the dataset. For academic access inquiries, contact zekeriya.duzgun@giresun.edu.tr and specify the platform and experiment.
+
 ## Versions and reuse
 
 The known-pocket methods and paired CPU experiment describe standard Apex `1.0.0-alpha.5.standalone.1`. The later Windows and Linux build `1.0.0-alpha.5.standalone.4` is a separate software candidate. Its example tests do not replace the benchmark. Neither version is installed by the Python commands above.

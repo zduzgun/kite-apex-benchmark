@@ -2,3 +2,6 @@ source-data/** -text
 *.py text eol=lf
 source-data/*.py -text
 *.md text eol=lf
+comparators/*.csv -text
+requirements-plots.txt text eol=lf
+ANALYSIS-SHA256.txt text eol=lf
