@@ -1,0 +1,4 @@
+﻿Method,Pool within 2 Å,Top1 within 2 Å,Top1 + PoseBusters,"Median Top1 RMSD, Å (n)","Median elapsed time, s (n)"
+Apex,"1,250",915,871,"1.44 (1,396)","92.01 (1,396)"
+Matcha,854,700,686,"1.99 (1,395)","82.02 (1,395)"
+"Cruise, historical run",882,663,656,"2.07 (1,396)","4.15 (1,396)"

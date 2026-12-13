@@ -1,0 +1,3 @@
+﻿Method,"Pool success, n (%)","Top1 success, n (%)","Top1 plus PoseBusters, n (%)","Median / P90 elapsed time, s",Timeouts
+Standard four-engine Apex,"1,249 (89.5)",911 (65.3),863 (61.8),44.4 / 99.7,0
+"Stand-alone GNINA v1.3.3, 32/132","1,195 (85.6)",838 (60.0),809 (58.0),66.5 / 179.9,57

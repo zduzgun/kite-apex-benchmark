@@ -1,0 +1,16 @@
+mask,name,union_mismatch,poses,mapped,pose_count_mismatch
+1,kite_ga,0,37537,37537,0
+2,gnina,0,37680,37680,0
+3,gnina+kite_ga,0,75217,75217,0
+4,qvina2,0,38635,38635,0
+5,qvina2+kite_ga,0,76172,76172,0
+6,qvina2+gnina,0,76315,76315,0
+7,qvina2+gnina+kite_ga,0,113852,113852,0
+8,kite3,0,446764,446764,0
+9,kite3+kite_ga,0,484301,484301,0
+10,kite3+gnina,0,484444,484444,0
+11,kite3+gnina+kite_ga,0,521981,521981,0
+12,kite3+qvina2,0,485399,485399,0
+13,kite3+qvina2+kite_ga,0,522936,522936,0
+14,kite3+qvina2+gnina,0,523079,523079,0
+15,kite3+qvina2+gnina+kite_ga,0,560616,560616,0

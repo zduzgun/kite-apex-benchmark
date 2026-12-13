@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: dataset
+message: "Please cite the dataset version used for your analysis."
+title: "F_Bench: Benchmark data and reproducible analyses for KITE Apex and Apex+"
+authors:
+  - family-names: Düzgün
+    given-names: Zekeriya
+    orcid: "https://orcid.org/0000-0001-6420-6292"
+    affiliation: "Department of Medical Biology, Faculty of Medicine, Giresun University, Giresun, Türkiye"
+version: "2026.12.13"
+repository-code: "https://github.com/zduzgun/kite-apex-benchmark"
+url: "https://github.com/zduzgun/kite-apex-benchmark/releases/tag/v2026.12.13"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - molecular docking
+  - pose ranking
+  - redocking
+  - F_Bench

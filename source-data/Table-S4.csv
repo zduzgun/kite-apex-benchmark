@@ -1,0 +1,5 @@
+﻿Profile generators,Pool ≤2 Å,Top1 ≤2 Å,Top1 + PoseBusters,"Median Top1 RMSD, Å",Mean seconds per complex
+Hop (KITE-GA),768,606,556,2.485,10.58
+Cruise,"1,073",867,830,1.520,25.19
+Soar (QVina2.1 + GNINA + KITE-GA),"1,197",913,865,1.452,61.14
+Apex,"1,250",915,871,1.443,99.15

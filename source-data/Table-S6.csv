@@ -1,0 +1,5 @@
+﻿Method,Seed,Top1,Joint,Failed PB22,Protein distance,Multiple failures
+Apex,20261202,472,452,20,5,1
+Apex,20261203,457,441,16,4,0
+DiffDock-L,20261202,509,211,298,289,29
+DiffDock-L,20261203,516,235,281,267,37
