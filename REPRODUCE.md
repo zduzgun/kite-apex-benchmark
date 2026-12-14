@@ -1,5 +1,9 @@
 # Reproduce the R4 results
 
+## Reader addendum
+
+Use [the setup guide](r4-checks/READ-FIRST.md) with the Zenodo kit. The [10GW control](r4-checks/CONTROL.md) includes all four combinations of polar hydrogen coordinates and grid centers. Its recorded scores can be inspected without the executable. Repeating the CNN calculation requires the academic binary and separately obtained model assets.
+
 ## Public numerical check
 
 A fresh clone of the release and Python 3.12.10 with NumPy 2.5.5 suffice. In the checkout, run these commands.

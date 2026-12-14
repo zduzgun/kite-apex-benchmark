@@ -1,4 +1,5 @@
 source-data/** -text
+r4-checks/** -text
 *.py text eol=lf
 source-data/*.py -text
 *.md text eol=lf

@@ -6,6 +6,14 @@
 
 This repository accompanies *Complementary Pose Sampling and Ranking in Protein–Ligand Docking with KITE Apex and Apex+* by Zekeriya Düzgün, Giresun University. It contains the F_Bench records and Python code for reanalysis. The release version identifies the dataset. This public repository includes 18 SAM query records for the geometry audit. Docking engines, trained weights, prepared receptors and pose libraries are separate.
 
+## Repeating the study
+
+[Reader checks v2.1](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.14-r4/Apex-R4-checks-v2.1.zip) · [Setup and timings](r4-checks/READ-FIRST.md) · [CNN control](r4-checks/CONTROL.md) · [Recorded scores](r4-checks/cnn-check.csv)
+
+The reader checks supplement the original R4 numerical archive. For the Zenodo kit, extract the checks in the same study directory and read the setup notes first. To verify the nine Table 1 timing rows from this checkout, run `python r4-checks/table1_time.py` in the repository root.
+
+In the 10GW replay, the same pose ranked first, but the full ranking changed. With the three CNNs fixed, restoring the historical polar hydrogen positions and grid centers brought the scores of all 133 matched poses within 0.00001 of their archived scores. This test excludes the ten KITE2 proposals that changed coordinates. It covers one complex and one seed.
+
 ## Manuscript revision R4
 
 [Candidate budgets](source-data/caps.csv) · [Crossed intervals](source-data/crossed.csv) · [SAM test](source-data/upstream.py) · [Paired pilot](source-data/pilot-ranking.csv) · [Reproduction guide](REPRODUCE.md)
