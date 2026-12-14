@@ -61,7 +61,7 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 
 ## Data and software access
 
-The data deposit (reserved DOI 10.5281/zenodo.25160840) and the restricted executable deposit (reserved DOI 10.5281/zenodo.25163148) are drafts at release time. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
+The [Zenodo data record](https://doi.org/10.5281/zenodo.25160840) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
 
 ## Versions and reuse
 
