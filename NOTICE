@@ -1,0 +1,6 @@
+KITE Apex and Apex+ · F_Bench Reanalysis Repository
+Copyright 2026 Zekeriya Düzgün
+
+- First-party Python analysis scripts: Dual-licensed prospectively under `Apache-2.0` (`LICENSE`) and `MIT` (`LICENSE-CODE.txt`), preserving all prior `MIT` grants on `v2026.12.14-r4`.
+- Original numerical benchmark supplement and documentation: `CC BY 4.0` (`LICENSE-DATA.md`).
+- Upstream PDB structural identifiers and reference tools (`Boltz-2`, `RDKit`, `PoseBusters`, `AutoDock Vina`, `GNINA`) retain their respective terms (`THIRD_PARTY_NOTICES.md`).

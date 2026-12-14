@@ -67,4 +67,31 @@ The [Zenodo data record](https://doi.org/10.5281/zenodo.25160840) is public. The
 
 The known-pocket methods and paired CPU experiment describe standard Apex `1.0.0-alpha.5.standalone.1`. The later Windows and Linux build `1.0.0-alpha.5.standalone.4` is a separate software candidate. Its example tests do not replace the benchmark. Neither version is installed by the Python commands above.
 
-Original numerical data and documentation are licensed under [CC BY 4.0](LICENSE-DATA.md). The Python analysis scripts are licensed under [MIT](LICENSE-CODE.txt). These grants do not cover the KITE engines, external software or model weights. Please cite the [dataset](CITATION.cff) and the original structures identified by their PDB accessions.
+Original numerical data and documentation are licensed under [CC BY 4.0](LICENSE-DATA.md). The Python analysis scripts are available under [Apache-2.0](LICENSE) and [MIT](LICENSE-CODE.txt) (`Apache-2.0 OR MIT`, preserving prior MIT grants). These grants do not cover the KITE engines, external software or model weights. Please cite the [dataset](CITATION.cff) and the original structures identified by their PDB accessions.
+
+
+---
+
+## License, Commercial Use, Citation & Trademark
+
+### License
+
+kite-apex-benchmark is prepared for release under the [Apache License, Version 2.0](LICENSE) (`SPDX-License-Identifier: Apache-2.0`). The license permits academic and commercial use, modification, and redistribution subject to its terms.
+
+Third-party software, model weights, datasets, and other materials retain their respective upstream licenses. See [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component-level details.
+
+> **Note on Software Deposits:** Existing Zenodo deposit `10.5281/zenodo.25163148` reflects the archived `v2026.12.14-r4` record and is not retroactively altered; prospective `KITE Apex` engine source releases are prepared separately under `Apache-2.0`.
+
+### Citation
+
+If you use kite-apex-benchmark in scientific research, please cite the software release ([`CITATION.cff`](CITATION.cff)) and associated publication as good scientific practice.
+
+### Commercial use
+
+Commercial use of the Apache-2.0-licensed software does not require a separate commercial agreement.
+
+Optional enterprise support, custom integrations, and managed deployment services may be offered separately under independent agreements.
+
+### Trademark
+
+The Apache-2.0 software license does not grant rights to use `KITE`, `KITE Studio`, `KITE Apex`, `KITE Affinity`, or `AssayHub` names, logos, or branding beyond reasonable nominative attribution permitted by applicable law and Section 6 of the license. See [`TRADEMARK_POLICY.md`](TRADEMARK_POLICY.md).
