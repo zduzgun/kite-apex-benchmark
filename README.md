@@ -2,9 +2,15 @@
 
 **How often does a docking search find a near-native pose that the scoring function fails to rank first?** In 1,030 of 1,484 first-pose misses with standard Apex (69.4%), the candidate pool already contained a pose within 2 Å of the crystal pose.
 
-[Download the numerical supplement](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.13/Source-Data.zip) · [File guide](source-data/README.txt) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
+[Download the numerical supplement](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.14-r4/Source-Data.zip) · [File guide](source-data/README.txt) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
 
-This repository accompanies *Complementary Pose Sampling and Ranking in Protein–Ligand Docking with KITE Apex and Apex+* by Zekeriya Düzgün, Giresun University. It contains the F_Bench records and Python code for reanalysis. The release version identifies the dataset. The original docking executables, network weights, input structures and full pose archives are outside this distribution.
+This repository accompanies *Complementary Pose Sampling and Ranking in Protein–Ligand Docking with KITE Apex and Apex+* by Zekeriya Düzgün, Giresun University. It contains the F_Bench records and Python code for reanalysis. The release version identifies the dataset. This public repository includes 18 SAM query records for the geometry audit. Docking engines, trained weights, prepared receptors and pose libraries are separate.
+
+## Manuscript revision R4
+
+[Candidate budgets](source-data/caps.csv) · [Crossed intervals](source-data/crossed.csv) · [SAM test](source-data/upstream.py) · [Paired pilot](source-data/pilot-ranking.csv) · [Reproduction guide](REPRODUCE.md)
+
+The ranking share of misses was 69.41% with the full pool, 61.95% at nine candidates per generator and 27.42% at one. At 2 Å, moving from nine to all candidates gained 111 first-pose hits and lost 84. These are post hoc changes to archived pools, without a new search or a matched-compute experiment.
 
 ## What was measured
 
@@ -15,11 +21,17 @@ The [selection manifest](source-data/Selection.csv) lists 1,515 complexes. Three
 | First pose within 2 Å | 2,704 (64.57%) | 2,835 (67.69%) | +3.13 (1.74 to 4.54) |
 | First pose within 2 Å and passing 22 PoseBusters checks | 2,580 (61.60%) | 2,718 (64.90%) | +3.30 (1.92 to 4.67) |
 
+The table resamples 923 receptor clusters. Independently resampling receptor clusters and ligand codes gave intervals of −0.06 to 6.01 points for first-pose recovery and 0.19 to 6.08 for joint success. In the 927 complexes outside both early groups the corresponding intervals included zero for both outcomes. This subset does not constitute an external validation.
+
 [Apex](source-data/MN5.csv) pools candidates from KITE3, KITE-GA, QVina2.1 and GNINA. Three GNINA networks rank the poses. The 15 nonempty combinations of those generators account for 62,820 runs. Apex+ also accepts candidates from a separate KITE2 installation. The two complete implementations used different computing arrangements.
 
 In a separate [replay](source-data/Masked.csv), removing KITE2 candidates preserved all remaining scores. Keeping KITE2 candidates increased first-pose recovery by 4.42 percentage points across 4,093 returned rankings. The other 95 attempts had no ranking. The full comparison above includes them. See [paired estimates](source-data/Effects.csv) for all denominators.
 
 The known-pocket comparisons use the ligand-bound receptor and a search box derived from the crystal ligand. The blind and co-folding comparisons use different inputs. The archived development subsets and similarity strata are identified in the selection and sensitivity analyses. These records measure pose recovery, not experimental binding affinity.
+
+## Why 54 SAM attempts failed
+
+The 18 complexes used two distinct starting geometries (17 + 1). The H100 diagnostic replay inverted sulfur geometry in 540/540 samples. Changing just the conflicting orientation constraint restored 537 accepted samples and at least one in every run. All original failures remain in the reported comparisons. The geometry-only audit uses Boltz 2.2.1 and RDKit without KITE, a GPU or weights. It does not perform docking. See [instructions](source-data/README.txt) and [measurements](source-data/upstream.csv).
 
 ## Reproduce the analyses
 
@@ -30,7 +42,7 @@ python -m pip install -r requirements.txt
 python reproduce_all.py
 ```
 
-On Windows, use `py -3` in place of `python` if needed. The runner checks the SHA-256 manifest, copies the data to a temporary directory, runs five scripts and compares the 32 recalculated effect rows with the archived estimates. It leaves the original files intact. To work from the release ZIP alone, extract it into an empty directory and follow README.txt. Direct execution of transitions.py rewrites derived files in that directory.
+On Windows, use `py -3` in place of `python` if needed. The runner checks the SHA-256 manifest, copies the data to a temporary directory, runs ten scripts and compares the 32 recalculated effect rows with the archived estimates. It leaves the original files intact. To work from the release ZIP alone, extract it into an empty directory and follow README.txt. Direct execution of transitions.py rewrites derived files in that directory.
 
 | Files | Contents |
 |---|---|
@@ -39,18 +51,9 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 | [Paired results](source-data/Matched-effects.csv) and [changes in outcomes](source-data/Transitions.csv) | Receptor-cluster bootstrap estimates and gains or losses |
 | [Blind checks](source-data/Blind-checks.csv) and [torsion groups](source-data/TOC-torsion-success.csv) | Physical validity and performance by ligand flexibility |
 
-## Recompute the main table and plots
+## Data and software access
 
-The [v2026.12.13 release](https://github.com/zduzgun/kite-apex-benchmark/releases/tag/v2026.12.13) preserves the 42-file numerical supplement. This branch adds case-level comparator tables and two scripts. To reconstruct the 13 rows of Table 1 and plot the main outcomes from the repository root, use Python 3.12.
-
-```sh
-python -m pip install -r requirements-plots.txt
-python figures.py
-```
-
-The script runs [analysis.py](analysis.py), verifies the Top1 and joint counts against the manuscript and writes results/endpoints.csv, results/by-torsions.csv, a PDF and eight PNGs. These are numerical reconstructions of selected panels. The charts use new layouts. See [comparator definitions](comparators/README.md) and [checksums](ANALYSIS-SHA256.txt).
-
-The companion Zenodo deposit has reserved DOI `10.5281/zenodo.25160840`. **The deposit is still a draft.** It holds the frozen F_Bench input panel, separate crystal references and 5,419,911 pose records across the generator, Apex+ and paired CPU experiments. Its kit supports archive checks, masked ranking replay and RMSD and PoseBusters checks from SDF files. The separate docking engines, weights and full upstream preparation environments are outside the dataset. For academic access inquiries, contact zekeriya.duzgun@giresun.edu.tr and specify the platform and experiment.
+The data deposit (reserved DOI 10.5281/zenodo.25160840) and the restricted executable deposit (reserved DOI 10.5281/zenodo.25163148) are drafts at release time. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
 
 ## Versions and reuse
 

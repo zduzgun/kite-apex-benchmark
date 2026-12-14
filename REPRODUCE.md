@@ -1,0 +1,29 @@
+# Reproduce the R4 results
+
+## Public numerical check
+
+A fresh clone of the release and Python 3.12.10 with NumPy 2.5.5 suffice. In the checkout, run these commands.
+
+~~~sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python reproduce_all.py
+~~~
+
+On Windows use .venv\Scripts\python.exe in place of python after creating the environment. Run without -O. All 68 source-data entries are verified before the scripts work on temporary copies. The runner checks 32 effect rows and the new sensitivity and failure tables. It does not rerun docking. With just the release ZIP, extract it and follow README.txt in a scratch directory.
+
+## Additional checks
+
+| Question | Inputs and commands | Expected evidence |
+|---|---|---|
+| Can the error split be reconstructed? | Run verify_revision.py in an extracted copy of Source-Data.zip | Tables S9, S11 and S12. 1,030 ranking and 454 sampling misses at 2 Å. |
+| Does the result depend on repeated ligands? | Run sensitivity.py and crossed.py | S10 and the 927-case subset. Crossed intervals for both paired gains include zero on that subset. |
+| Is the SAM sign conflict reproducible without KITE? | Run upstream.py alongside sam-query.json and upstream.csv using the separate versions in README.txt | 108 center records, two distinct starting geometries across 18 cases. 18 sulfur conflicts, zero among 90 carbon centers. |
+| Are the data archives intact? | In the Zenodo data directory check SHA256SUMS.txt. Unpack Reproduction-kit.zip, F_Bench.zip and KITE2-native-control-r3.zip. Follow RUNBOOK.md. | The panel rebuild, pose hashes, counts, numerical tables and regenerated plots. |
+| Can I remeasure the pose budget? | From the kit root, with truth extracted, run python source-data/caps.py and python source-data/rank_comparison.py. Both read the original pose ZIPs and write separate files at the root. | 16,752 capped records and 4,093 paired rankings. Use Python 3.12 with RDKit 2025.09.4 or the separately tested 2026.09.1. |
+| Can I rerun the programs? | Request the software record and read START-HERE-PAPER-R4.txt. Keep third-party environments separate. | Compare by case, seed, generator mask and method. Track missing returns, coordinate hashes, first hits, joint hits and resource settings. |
+
+The archived pose check covers CPU, MN5 and Apex+ rankings. Comparator outcome tables are not complete archives of comparator poses. Regenerating the full study also needs authorized reference collections, unchanged upstream structures, software and weights. R4 preserves the observed failures. The diagnostic SAM intervention is separate from the original campaigns. The paired pilot covers 9BKS and 9PRG only. A new trial on a different GPU can change pose order or coordinates. Report the complete attempted denominator and keep the original measurements separate.
+
+The data and software records are identified by reserved DOIs 10.5281/zenodo.25160840 and 10.5281/zenodo.25163148. At release time these remain drafts. The restricted software is free for noncommercial academic use under the supplied terms. No engine source is supplied.
