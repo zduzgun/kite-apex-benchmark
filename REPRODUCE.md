@@ -1,4 +1,4 @@
-# Reproduce the R4 results
+# Reproduce the R5 results
 
 ## Reader addendum
 
@@ -15,12 +15,13 @@ python -m pip install -r requirements.txt
 python reproduce_all.py
 ~~~
 
-On Windows use .venv\Scripts\python.exe in place of python after creating the environment. Run without -O. All 68 source-data entries are verified before the scripts work on temporary copies. The runner checks 32 effect rows and the new sensitivity and failure tables. It does not rerun docking. With just the release ZIP, extract it and follow README.txt in a scratch directory.
+On Windows use .venv\Scripts\python.exe in place of python after creating the environment. Run without -O. All 74 source-data entries are verified before the scripts work on temporary copies. The runner checks 32 effect rows and the new sensitivity and failure tables. It does not rerun docking. With just the release ZIP, extract it and follow README.txt and Table-S15-guide.txt in a scratch directory.
 
 ## Additional checks
 
 | Question | Inputs and commands | Expected evidence |
 |---|---|---|
+| What did KITE3 and KITE-GA add? | Run kite_contributions.py in an extracted copy. See Table-S15-guide.txt. | S15. Compare masks 6 and 15 over 4,188 paired attempts. Joint success increased from 2,480 to 2,580. |
 | Can the error split be reconstructed? | Run verify_revision.py in an extracted copy of Source-Data.zip | Tables S9, S11 and S12. 1,030 ranking and 454 sampling misses at 2 Å. |
 | Does the result depend on repeated ligands? | Run sensitivity.py and crossed.py | S10 and the 927-case subset. Crossed intervals for both paired gains include zero on that subset. |
 | Is the SAM sign conflict reproducible without KITE? | Run upstream.py alongside sam-query.json and upstream.csv using the separate versions in README.txt | 108 center records, two distinct starting geometries across 18 cases. 18 sulfur conflicts, zero among 90 carbon centers. |
@@ -30,4 +31,4 @@ On Windows use .venv\Scripts\python.exe in place of python after creating the en
 
 The archived pose check covers CPU, MN5 and Apex+ rankings. Comparator outcome tables are not complete archives of comparator poses. Regenerating the full study also needs authorized reference collections, unchanged upstream structures, software and weights. R4 preserves the observed failures. The diagnostic SAM intervention is separate from the original campaigns. The paired pilot covers 9BKS and 9PRG only. A new trial on a different GPU can change pose order or coordinates. Report the complete attempted denominator and keep the original measurements separate.
 
-The [Zenodo data record](https://doi.org/10.5281/zenodo.25160840) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. The restricted software is free for noncommercial academic use under the supplied terms. No engine source is supplied.
+The [Zenodo data record](https://doi.org/10.5281/zenodo.25234285) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. The restricted software is free for noncommercial academic use under the supplied terms. No engine source is supplied.

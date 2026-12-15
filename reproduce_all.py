@@ -16,8 +16,8 @@ def rows(path):
 
 def main():
     manifest = (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
-    if len(manifest) != 68:
-        raise ValueError("Expected 68 numerical supplement files")
+    if len(manifest) != 74:
+        raise ValueError("Expected 74 numerical supplement files")
     with TemporaryDirectory() as tmp:
         dest = Path(tmp)
         for line in manifest:
@@ -35,7 +35,7 @@ def main():
             raise ValueError(counts)
         print("Selected, evaluated, known pocket:", counts, flush=True)
         before = rows(dest / "Effects.csv")
-        for script in ("reproduce", "compare", "check_rmsd", "check_torsions", "transitions","check","ligand","sensitivity","crossed","verify_revision"):
+        for script in ("reproduce", "compare", "check_rmsd", "check_torsions", "transitions","check","ligand","sensitivity","crossed","verify_revision","kite_contributions"):
             subprocess.run([sys.executable, "-B", script + ".py"], cwd=dest, check=True)
         after = rows(dest / "Effects.csv")
         if len(before) != 32 or len(after) != 32:
@@ -46,7 +46,7 @@ def main():
             for k in a:
                 if a[k] != b[k] and not math.isclose(float(a[k]), float(b[k]), abs_tol=1e-8, rel_tol=0):
                     raise ValueError((k, a[k], b[k]))
-        for filename in ('ligand.csv','sensitivity.csv','crossed.csv','failures.csv'):
+        for filename in ('ligand.csv','sensitivity.csv','crossed.csv','failures.csv','KITE-outcomes.csv','KITE-paired.csv','KITE-pool-origin.csv','KITE-breakdown.csv'):
             ref=rows(ROOT/'source-data'/filename)
             got=rows(dest/filename)
             if len(ref)!=len(got):raise ValueError(filename)
@@ -54,7 +54,11 @@ def main():
                 if r.keys()!=z.keys():raise ValueError(filename)
                 for k in r:
                     if r[k]!=z[k] and not math.isclose(float(r[k]),float(z[k]),rel_tol=0,abs_tol=1e-8):raise ValueError((filename,k,r[k],z[k]))
-        print("PASS: 68 files, 10 scripts, 32 effect rows.")
+        contrasts = rows(dest / "KITE-paired.csv")
+        joint = [row for row in contrasts if (row["base_mask"], row["expanded_mask"], row["endpoint"]) == ("6", "15", "top1_joint")]
+        if len(contrasts) != 15 or len(joint) != 1 or tuple(int(joint[0][k]) for k in ("n", "base", "expanded", "gains", "losses")) != (4188, 2480, 2580, 244, 144):
+            raise ValueError("Table S15 paired contrasts")
+        print("PASS: 74 files, 11 scripts, 32 effect rows, 15 paired contrasts.")
 
 if __name__ == "__main__":
     main()

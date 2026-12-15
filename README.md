@@ -2,19 +2,27 @@
 
 **How often does a docking search find a near-native pose that the scoring function fails to rank first?** In 1,030 of 1,484 first-pose misses with standard Apex (69.4%), the candidate pool already contained a pose within 2 Å of the crystal pose.
 
-[Download the numerical supplement](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.14-r4/Source-Data.zip) · [File guide](source-data/README.txt) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
+[Download the numerical supplement](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r5/Source-Data.zip) · [File guide](source-data/README.txt) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
 
-This repository accompanies *Complementary Pose Sampling and Ranking in Protein–Ligand Docking with KITE Apex and Apex+* by Zekeriya Düzgün, Giresun University. It contains the F_Bench records and Python code for reanalysis. The release version identifies the dataset. This public repository includes 18 SAM query records for the geometry audit. Docking engines, trained weights, prepared receptors and pose libraries are separate.
+This repository accompanies *Complementary Pose Sampling Reveals a Ranking Bottleneck in Protein–Ligand Docking with KITE Apex and Apex+* by Zekeriya Düzgün, Giresun University. It contains the F_Bench records and Python code for reanalysis. The release version identifies the dataset. This public repository includes 18 SAM query records for the geometry audit. Docking engines, trained weights, prepared receptors and pose libraries are separate.
 
 ## Repeating the study
 
-[Reader checks v2.1](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.14-r4/Apex-R4-checks-v2.1.zip) · [Setup and timings](r4-checks/READ-FIRST.md) · [CNN control](r4-checks/CONTROL.md) · [Recorded scores](r4-checks/cnn-check.csv)
+[Reader checks v2.1](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r5/Apex-R4-checks-v2.1.zip) · [Setup and timings](r4-checks/READ-FIRST.md) · [CNN control](r4-checks/CONTROL.md) · [Recorded scores](r4-checks/cnn-check.csv)
 
 The reader checks supplement the original R4 numerical archive. For the Zenodo kit, extract the checks in the same study directory and read the setup notes first. To verify the nine Table 1 timing rows from this checkout, run `python r4-checks/table1_time.py` in the repository root.
 
 In the 10GW replay, the same pose ranked first, but the full ranking changed. With the three CNNs fixed, restoring the historical polar hydrogen positions and grid centers brought the scores of all 133 matched poses within 0.00001 of their archived scores. This test excludes the ten KITE2 proposals that changed coordinates. It covers one complex and one seed.
 
-## Manuscript revision R4
+## What the two KITE searches added in R5
+
+[Table S15 guide](source-data/Table-S15-guide.txt) · [Paired outcomes](source-data/KITE-paired.csv) · [Coverage](source-data/KITE-pool-origin.csv) · [Analysis](source-data/kite_contributions.py)
+
+Across 1,396 known pockets and three seeds per complex, the embedded QVina2.1 and GNINA searches sampled a near-native pose in 3,462 of 4,188 attempts. The four searches covered 3,734 attempts. Of the 272 additional hits, 168 came from KITE3 alone, 37 from KITE-GA alone and 67 from both. Only 74 of these 272 attempts placed a near-native pose first.
+
+Across all attempts, requiring both a first pose within 2 Å and a pass on all 22 PoseBusters checks gave 244 gains and 144 losses, a net gain of 100 (2.39 percentage points). The exploratory comparison uses separately run generator combinations with a common ranking rule. Search budgets differ. R5 preserves the 68 original files and adds six files for this analysis.
+
+## Earlier R4 analyses
 
 [Candidate budgets](source-data/caps.csv) · [Crossed intervals](source-data/crossed.csv) · [SAM test](source-data/upstream.py) · [Paired pilot](source-data/pilot-ranking.csv) · [Reproduction guide](REPRODUCE.md)
 
@@ -50,7 +58,7 @@ python -m pip install -r requirements.txt
 python reproduce_all.py
 ```
 
-On Windows, use `py -3` in place of `python` if needed. The runner checks the SHA-256 manifest, copies the data to a temporary directory, runs ten scripts and compares the 32 recalculated effect rows with the archived estimates. It leaves the original files intact. To work from the release ZIP alone, extract it into an empty directory and follow README.txt. Direct execution of transitions.py rewrites derived files in that directory.
+On Windows, use `py -3` in place of `python` if needed. The runner checks the SHA-256 manifest, copies the data to a temporary directory, runs eleven scripts and compares the 32 recalculated effect rows with the archived estimates. It leaves the original files intact. To work from the release ZIP alone, extract it into an empty directory and follow README.txt and Table-S15-guide.txt. Direct execution of transitions.py rewrites derived files in that directory.
 
 | Files | Contents |
 |---|---|
@@ -61,7 +69,7 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 
 ## Data and software access
 
-The [Zenodo data record](https://doi.org/10.5281/zenodo.25160840) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
+The [Zenodo data record](https://doi.org/10.5281/zenodo.25234285) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
 
 ## Versions and reuse
 
