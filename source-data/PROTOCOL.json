@@ -1,0 +1,38 @@
+{
+  "exhaustiveness": 32,
+  "num_modes": 132,
+  "num_mc_saved": 50,
+  "cpu": 4,
+  "cnn_scoring": "rescore",
+  "cnn_rotation": 0,
+  "min_rmsd_filter": 1,
+  "binary_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+  "models": [
+    "dense_1_3",
+    "dense_1_3_PT_KD_3",
+    "crossdock_default2018_KD_4"
+  ],
+  "input_manifest_sha256": "bd20e0d7592cc3f7cf82044caec20b9b6478850419341dbe9f0b811cd7242cae",
+  "n_prepared": 1396,
+  "n_excluded": 116,
+  "seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "pilot": [
+    "9D11",
+    "35WK",
+    "29SJ",
+    "9RM7",
+    "8S1Y",
+    "8X3X",
+    "9M5N",
+    "8DMR"
+  ],
+  "panel_sha256": "df910dd4af9df1f951e3098efb623f8df35bade683e32eefb675ea6103b030b3",
+  "protocol_sha256": "9c2c3692b2b4375b81e207852073a4ec6699180ad005dd95463ed6a64fb34033",
+  "version": "gnina v1.3.3 master:6fe1ce2",
+  "lpt_sha256": "7c4e6d612bd2fe7d36b4331d553da696c057a8bdde9a3fc115e5c32e5d6d775c",
+  "wrapper_sha256": "c909abdda1f21bd506cbb6c768d35222785143e6adaa28f7111296074275baf6"
+}

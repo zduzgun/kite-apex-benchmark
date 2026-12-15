@@ -1,4 +1,4 @@
-﻿Cohort,Method,Hardware,Denominator,"Top1, n (%)","Top1 + PoseBusters, n (%)","Median / P90, s"
+Cohort,Method,Hardware,Denominator,"Top1, n (%)","Top1 + PoseBusters, n (%)","Median / P90, s"
 "Known pocket, MN5 shared",Apex+,MN5 CPU + H100,"1,396",953 (68.27%),911 (65.26%),38.2 / 58.0
 "Known pocket, MN5 shared",Standard Apex,MN5 CPU + H100,"1,396",911 (65.26%),863 (61.82%),"29.9 / 76.4 (n = 1,335)"
 "Known pocket, MN5 shared",GNINA 32/132,MN5 CPU + H100,"1,396",876 (62.75%),844 (60.46%),31.9 / 121.0
@@ -8,6 +8,7 @@ KITE2 control,Native ChemPLP-flip,Archive,"1,396",736 (52.72%),—,—
 KITE2 control,Apex+ CNN rank,MN5 CPU + H100,"1,396",702 (50.29%),656 (46.99%),"16.0 / — (n = 1,365)"
 "Known pocket, MN5 three seeds",Standard Apex,MN5 CPU + H100,"1,396 × 3 seeds","2,704 (64.57%)","2,580 (61.60%)",—
 "Known pocket, MN5 three seeds",Apex+,MN5 CPU + H100,"1,396 × 3 seeds","2,835 (67.69%)","2,718 (64.90%)",—
+"Known pocket, MN5 three seeds",GNINA 32/132,MN5 CPU + H100,"1,396 × 3 seeds","2,594 (61.94%)","2,491 (59.48%)",37.2 / 138.8
 "Known pocket, MN5 three seeds",DiffDock-Pocket RL++,MN5 H100,"1,396 × 3 seeds","2,430 (58.02%)","2,316 (55.30%)",—
 Reference chains,Boltz-2 best of 3,MN5 H100,"1,512",813 (53.77%),649 (42.92%),"118.1 / 204.3 (n = 1,511)"
 "No box, seed 20261202",Blind Apex,MN5 4 CPU,"1,512",472 (31.22%),452 (29.89%),83.0 / 156.3

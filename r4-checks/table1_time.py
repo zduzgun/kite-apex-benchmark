@@ -1,4 +1,4 @@
-"""Compare all nine reported Table 1 timing entries. Run from the unmodified kit root."""
+"""Compare all ten reported Table 1 timing entries. Run from the unmodified kit root."""
 from pathlib import Path
 import csv,statistics as st
 def data(f):return list(csv.DictReader(Path(f).open(encoding='utf-8-sig')))
@@ -26,7 +26,7 @@ excluded={r['case'] for r in first if r['timing_protocol']!='original-up-to-five
 m=[r for r in first if r['mask']=='15' and r['case'] not in excluded]
 def measure(i,rows,field,n):
  values=[float(r[field]) for r in rows if r[field]]
- assert all(math.isfinite(x) and x>0 for x in values) and len(values)==n and len(set(r['case'] for r in rows))==len(rows)
+ assert all(math.isfinite(x) and x>0 for x in values) and len(values)==n and len(set((r['case'],r.get('seed','')) for r in rows))==len(rows)
  med=f'{st.median(values):.1f}'
  p90=f'{st.quantiles(values,n=10,method="inclusive")[8]:.1f}' if i!=6 else '—'
  val=tab[i]['Median / P90, s'].split(' (')[0]
@@ -39,6 +39,7 @@ measure(2,select(extra('pocket'),method='gnina'),'docking_s',1396)
 measure(3,select(extra('pocket'),method='matcha'),'docking_s',1396)
 measure(4,select(extra('rlpp'),seed='20261201'),'native_seconds',1390)
 measure(6,t,'kite2_generation_seconds',1365)
-measure(10,extra('boltz-selected'),'seconds',1511)
-measure(11,select(extra('blind'),method='Apex',seed='20261202'),'seconds',1512)
-measure(12,select(extra('blind'),method='DiffDock-L',seed='20261202'),'seconds',1512)
+measure(9,data('source-data/GNINA-ALL-4188.csv'),'docking_s',4188)
+measure(11,extra('boltz-selected'),'seconds',1511)
+measure(12,select(extra('blind'),method='Apex',seed='20261202'),'seconds',1512)
+measure(13,select(extra('blind'),method='DiffDock-L',seed='20261202'),'seconds',1512)

@@ -1,6 +1,6 @@
-# Reader checks for KITE Apex R4
+# Reader checks for KITE Apex R6
 
-Reader addendum v2.1 with the 10GW CNN control. See [the experiment](CONTROL.md) for the source of the score differences and commands to repeat the analysis. Use it alongside the two original records. Extract this directory as `r4-checks` in the study root. The unchanged SHA-256 manifests apply to the original files. These checks use no engine source. The timing data and this text follow the data record terms. The five checking programs use the kit's LICENSE-CODE.txt. The restricted software is still required for fresh docking and whole-receptor assessment.
+Reader addendum v2.2 with the 10GW CNN control. See [the experiment](CONTROL.md) for the source of the score differences and commands to repeat the analysis. Use the timing script with the R6 kit. The 10GW control is unchanged from R4. Extract this directory as `r4-checks` in the study root. The unchanged SHA-256 manifests apply to the original files. These checks use no engine source. The timing data and this text follow the data record terms. The five checking programs use the kit's LICENSE-CODE.txt. The restricted software is still required for fresh docking and whole-receptor assessment.
 
 From the study root verify the addendum files with
 
@@ -23,7 +23,7 @@ From the kit root after extracting Reproduction-kit.zip, run
 .analysis/bin/python r4-checks/table1_time.py
 ~~~
 
-The check reads all nine timed rows. The additional file apex-plus-time.csv reports the 1,396 original attempts at seed 20261201. The archival key, case and status must match Masked.csv. The Apex+ duration includes failed attempts. The KITE2 generation clock is present for 1,365 cases. A blank field is missing time. This clock measures generation only and cannot establish standalone CNN throughput. The script checks the published median only for this control. In paired timing comparisons, preserve the hardware and clock boundaries.
+The check reads all ten timed rows, including the pooled GNINA 32/132 row. The additional file apex-plus-time.csv reports the 1,396 original attempts at seed 20261201. The archival key, case and status must match Masked.csv. The Apex+ duration includes failed attempts. The KITE2 generation clock is present for 1,365 cases. A blank field is missing time. This clock measures generation only and cannot establish standalone CNN throughput. The script checks the published median only for this control. In paired timing comparisons, preserve the hardware and clock boundaries.
 
 The standard Apex row uses the 1,335 cases with all 15 generator masks on the original schedule for that seed. Filtering just mask 15 would retain 1,342 cases. Table 2 uses 1,244 cases with all masks on the original schedule for all three seeds. The corresponding accuracy calculations include 1,396 cases. Matcha and GNINA use docking_s in the timing check. For these rows using case_s gives the same rounded statistics.
 

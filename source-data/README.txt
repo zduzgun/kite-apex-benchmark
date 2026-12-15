@@ -1,3 +1,15 @@
+V6 extension   |   Three matched seeds for stand-alone GNINA 32/132
+
+Run python verify_v6.py to check Table S16 and the graphical abstract against the per-attempt files. Run python compare.py for the 21 receptor-cluster contrasts. Figures require Matplotlib. Run python draw_main.py for Figure 1 and the comparison panel, and python draw_torsions.py for Figures S2 and S4. The latter reads Torsion-panels.json. FigS2-S4.csv provides its tabular values. Use a working copy when regenerating outputs.
+
+The public tables omit device identifiers, node names, job and process IDs, CPU bindings and worker placement. PILOT-CHECK.csv covers a separate eight-case consistency check. GNINA-ALL-4188.csv includes the first run and the two new seeds. The GNINA hashes identify the original pose files. Those comparator archives are not part of this numerical supplement.
+
+The 4,188 attempts per method represent 1,396 complexes with three seeds each. See PROTOCOL.json for the GNINA binary and input fingerprints and GNINA-ALL-4188.csv for the outcomes. SEED-SUMMARY.csv and TIMING.csv give native GNINA summaries. Table S16 uses THREE-METHODS-SUMMARY.csv and PAIRED-COMPARISON.csv. Receptor and crossed intervals use 10,000 draws. EARLY-GROUPS-EXCLUDED.csv covers 927 complexes. Attempts with no first pose count as failures and are absent from the RMSD medians. Timing is per call, not the GPU-hours charged by the scheduler.
+
+Fig1-outcomes.csv follows the rows in panel a. Single-run-Fig1-outcomes.csv preserves the earlier single-run summary. The two Table-S16 files give the source rows for both panels.
+
+TOC-V6-MN5.csv, TOC-V6-RMSD-cases.csv and TOC-BANDS.csv describe the new graphic. Earlier TOC files retain the single-seed controls including Figure S5. The first GNINA run appears both in the single-run rows and in the repeated analysis. The four-core TRUBA test in Table 3, Figure 3 and CPU.csv is separate. Its 240-second limit applies to standard Apex and stand-alone GNINA, not Apex+.
+
 KITE Apex   |   Source data for pose sampling and ranking
 
 Extract all files together. Use Python 3.11 or newer with NumPy installed. Run
@@ -10,7 +22,7 @@ CPU.csv contains two rows per complex. Cluster identifies the 30 percent pocket-
 
 Tables 1–3 and S1–S8 contain the manuscript tables. Docking software, neural network weights and receptor structures are outside the scope of this numerical supplement.
 
-Also run python compare.py to reproduce the 17 paired comparisons in Matched-effects.csv. The comparison column of contrasts.csv uses one-based row numbers in that file. Each row records the two binary outcomes for a matched attempt and the receptor cluster for resampling. The three-seed comparisons keep all seeds in each cluster. The historical replay holds the four-engine candidate pools fixed. Its results are separate from the full integrated Apex+ runs. Fig1-source.csv describes the generator selected in the single run. The native KITE2 control has no complete joint score.
+Also run python compare.py to reproduce the 21 paired comparisons in Matched-effects.csv. The comparison column of contrasts.csv uses one-based row numbers in that file. Each row records the two binary outcomes for a matched attempt and the receptor cluster for resampling. The three-seed comparisons keep all seeds in each cluster. The historical replay holds the four-engine candidate pools fixed. Its results are separate from the full integrated Apex+ runs. Fig1-source.csv describes the generator selected in the single run. The native KITE2 control has no complete joint score.
 
 The earlier RMSD threshold plot uses the same 1,396 known-pocket complexes for each method on MN5 (seed 20261201). TOC-RMSD-cases.csv lists the top pose RMSD in angstroms for each method. Blank cells mean no measurable top pose. These cases count as failures at every threshold. TOC-RMSD-curves.csv gives the number and percentage at or below each threshold from 0 to 6 angstroms in steps of 0.05. TOC-MN5.csv gives the counts at 2 angstroms and the separate PoseBusters results. The curves use RMSD alone. Run python check_rmsd.py to verify all 363 values.
 

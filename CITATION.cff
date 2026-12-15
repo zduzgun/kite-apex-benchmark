@@ -7,11 +7,11 @@ authors:
     given-names: Zekeriya
     orcid: "https://orcid.org/0000-0001-6420-6292"
     affiliation: "Department of Medical Biology, Faculty of Medicine, Giresun University, Giresun, Türkiye"
-version: "2026.12.15-r5"
-doi: "10.5281/zenodo.25234285"
+version: "2026.12.15-r6"
+doi: "10.5281/zenodo.25252652"
 date-released: 2026-12-15
 repository-code: "https://github.com/zduzgun/kite-apex-benchmark"
-url: "https://github.com/zduzgun/kite-apex-benchmark/releases/tag/v2026.12.15-r5"
+url: "https://github.com/zduzgun/kite-apex-benchmark/releases/tag/v2026.12.15-r6"
 license:
   - CC-BY-4.0
   - Apache-2.0

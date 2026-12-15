@@ -40,6 +40,12 @@ for r in src('Masked'):
 for r in extra('pocket'):
     gn=r['method']=='gnina'
     add('GNINA 32/132' if gn else 'Matcha',r,20261201 if gn else 777,hit(r['top1_A']),yes(r['top1_pb22']))
+for r in src('GNINA-ALL-4188'):
+    first=hit(r['top1_A']),yes(r['top1_pb22'])
+    if r['seed']=='20261201':
+        check(results['GNINA 32/132'][r['case'],r['seed']]==first,r['case'])
+    else:
+        add('GNINA 32/132',r,r['seed'],*first)
 for r in extra('rlpp'):add('RL++',r,r['seed'],hit(r['top1_A']),yes(r['joint']))
 for r in extra('kite2-cnn'):add('KITE2 CNN',r,20261201,hit(r['top']),hit(r['top']) and yes(r['pb']))
 for r in extra('kite2-native'):add('KITE2 native',r,20261201,hit(r['top1_A']),None)
@@ -66,8 +72,8 @@ for m,D in results.items():
     if len(seeds)>1:report.append([m,'pooled attempts',*totals(values(m))])
 with (out/'endpoints.csv').open('w',newline='',encoding='utf8') as f:
     w=csv.writer(f);w.writerow(['method','seed','attempts','top1','joint']);w.writerows(report)
-plan=[('Apex+',20261201),('Apex',20261201),('GNINA 32/132',None),('Matcha',None),('RL++',20261201),
-      ('KITE2 native',None),('KITE2 CNN',None),('Apex',None),('Apex+',None),('RL++',None),
+plan=[('Apex+',20261201),('Apex',20261201),('GNINA 32/132',20261201),('Matcha',None),('RL++',20261201),
+      ('KITE2 native',None),('KITE2 CNN',None),('Apex',None),('Apex+',None),('GNINA 32/132',None),('RL++',None),
       ('Boltz-2',None),('Blind Apex',20261202),('DiffDock-L',20261202)]
 for (m,s),r in zip(plan,src('Table-1'),strict=True):
     measured=totals(values(m,s))
@@ -80,7 +86,7 @@ for name,methods,cols in [('S2',['gnina_8_9_archive','gnina_32_132','historical_
 for r in src('Table-S6'):
     name='Blind Apex' if r['Method']=='Apex' else r['Method']
     check(totals(values(name,r['Seed']))[1:]==[int(r['Top1']),int(r['Joint'])],name)
-print('Verified Table 1 (13 rows), S2, S5 and S6 Top1 and joint counts.')
+print('Verified Table 1 (14 rows), S2, S5 and S6 Top1 and joint counts.')
 cpu=src('CPU')
 for arm,r in zip(['apex','gnina'],src('Table-3'),strict=True):
     v=[x for x in cpu if x['arm']==arm]
@@ -99,3 +105,19 @@ with (out/'by-torsions.csv').open('w',newline='',encoding='utf8') as f:
                 w.writerow([m,s or 'all',bands[i] if i<6 else 'overall',*totals(select(m,i if i<6 else None,s))])
 
 
+
+# Check the points in the two flexibility figures directly from case-level data.
+names=dict(apex='Apex',apex_plus='Apex+',gnina='GNINA 32/132',rlpp='RL++',matcha='Matcha',boltz2='Boltz-2',blind_apex='Blind Apex',diffdock_l='DiffDock-L')
+for row in src('FigS2-S4'):
+    m=names[row['workflow']]
+    i=None if row['band']=='All' else bands.index(row['band'])
+    vals=select(m,i,20261202 if m in ('Blind Apex','DiffDock-L') else None)
+    check(totals(vals)==[int(row[c]) for c in ('attempts','top1','joint')],row)
+print('Verified Figures S2 and S4 across all eight workflows.')
+
+history={x['case']:x for x in extra('truba-settings') if x['method']=='gnina_32_132'}
+repeat={x['case']:x for x in src('GNINA-ALL-4188') if x['seed']=='20261201'}
+check(set(history)==set(repeat)==known, 'GNINA 20261201 panel')
+for case in known:
+    check(all(float(history[case][k])==float(repeat[case][k]) for k in ('top1_A','pool_min_A','pose_count')),case)
+print('Verified 1,396 GNINA outcome matches. Table S2 uses the TRUBA clock and Table S16 uses MN5.')

@@ -16,8 +16,8 @@ def rows(path):
 
 def main():
     manifest = (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
-    if len(manifest) != 74:
-        raise ValueError("Expected 74 numerical supplement files")
+    if len(manifest) != 100:
+        raise ValueError("Expected 100 numerical supplement files")
     with TemporaryDirectory() as tmp:
         dest = Path(tmp)
         for line in manifest:
@@ -35,7 +35,7 @@ def main():
             raise ValueError(counts)
         print("Selected, evaluated, known pocket:", counts, flush=True)
         before = rows(dest / "Effects.csv")
-        for script in ("reproduce", "compare", "check_rmsd", "check_torsions", "transitions","check","ligand","sensitivity","crossed","verify_revision","kite_contributions"):
+        for script in ("reproduce", "compare", "check_rmsd", "check_torsions", "transitions","check","ligand","sensitivity","crossed","verify_revision","kite_contributions","verify_v6"):
             subprocess.run([sys.executable, "-B", script + ".py"], cwd=dest, check=True)
         after = rows(dest / "Effects.csv")
         if len(before) != 32 or len(after) != 32:
@@ -58,7 +58,7 @@ def main():
         joint = [row for row in contrasts if (row["base_mask"], row["expanded_mask"], row["endpoint"]) == ("6", "15", "top1_joint")]
         if len(contrasts) != 15 or len(joint) != 1 or tuple(int(joint[0][k]) for k in ("n", "base", "expanded", "gains", "losses")) != (4188, 2480, 2580, 244, 144):
             raise ValueError("Table S15 paired contrasts")
-        print("PASS: 74 files, 11 scripts, 32 effect rows, 15 paired contrasts.")
+        print("PASS: 100 files, 12 scripts, 32 effect rows, 15 generator contrasts and the V6 paired analysis.")
 
 if __name__ == "__main__":
     main()

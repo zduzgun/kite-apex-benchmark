@@ -36,11 +36,11 @@ def timeline(a,j):
     a.set(xlim=(0,240),ylim=(0,75),xlabel='Wall time (s)',ylabel='Successful complexes (%)')
     a.legend(frameon=False,loc='lower right')
 pocket=['Apex+','Apex','GNINA 32/132','Matcha','RL++']
-first=[values(m,s) for m,s in plan[:7]]
-a,b=page('1    |    First-pose recovery in a known pocket','1,396 complexes per method. Matcha used seed 777. The native KITE2 ranking lacks a complete physical check. Intervals resample receptor clusters.')
+first=[values(m) for m in pocket+['KITE2 native','KITE2 CNN']]
+a,b=page('1    |    First-pose recovery in a known pocket','1,396 complexes. Matcha and KITE2 controls use one run. Native KITE2 lacks complete PB22. Intervals resample receptor clusters.')
 dots(a,first,pocket+['KITE2 native','KITE2 CNN'])
-a.set_title('One run per complex')
-eff=[r for r in src('Matched-effects') if r['metric']=='Top1' and r['attempts']=='1396']
+a.set_title('Three seeds for Apex+, Apex, GNINA and RL++')
+eff=[r for r in src('Matched-effects') if r['metric']=='Top1' and (r['attempts']=='4188' or r['contrast']=='Apex+ vs Matcha')]
 b.axvline(0,color=steel,ls='--')
 for i,r in enumerate(eff):
     b.plot([float(r['low_pp']),float(r['high_pp'])],[i,i],c=teal,lw=2)
@@ -92,7 +92,7 @@ def heat(a,ms,title):
     a.set_yticks(range(len(ms)),ms);a.set_xticks(range(6),bands,fontsize=8);a.set_title(title)
     for i,j in np.ndindex(z.shape):a.text(j,i,f'{z[i,j]:.1f}',ha='center',va='center',color='white' if z[i,j]>47 else ink)
     a.set_xlabel('Active torsions')
-note='Apex, Apex+ and RL++ pool three seeds. Blind docking uses seed 20261202. Boltz-2 uses the highest-confidence model. 9GC7 has no torsion count.'
+note='Apex, Apex+, GNINA and RL++ pool three seeds. Blind docking uses seed 20261202. Boltz-2 uses the highest-confidence model. 9GC7 has no torsion count.'
 a,b=page('S2    |    Joint success by active torsions (%)',note)
 heat(a,pocket,'Known pocket');heat(b,no_box,'Without a supplied box');done('FigS2')
 a,b=page('S3    |    Time to recovery on the CPU panel','TRUBA, all 1,396 paired complexes. Each step counts a returned success by the indicated time.')

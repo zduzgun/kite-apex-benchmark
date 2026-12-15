@@ -2,15 +2,34 @@
 
 **How often does a docking search find a near-native pose that the scoring function fails to rank first?** In 1,030 of 1,484 first-pose misses with standard Apex (69.4%), the candidate pool already contained a pose within 2 Å of the crystal pose.
 
-[Download the numerical supplement](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r5/Source-Data.zip) · [File guide](source-data/README.txt) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
+[Download the numerical supplement](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r6/Source-Data.zip) · [File guide](source-data/README.txt) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
 
 This repository accompanies *Complementary Pose Sampling Reveals a Ranking Bottleneck in Protein–Ligand Docking with KITE Apex and Apex+* by Zekeriya Düzgün, Giresun University. It contains the F_Bench records and Python code for reanalysis. The release version identifies the dataset. This public repository includes 18 SAM query records for the geometry audit. Docking engines, trained weights, prepared receptors and pose libraries are separate.
 
+## Three matched seeds in V6
+
+[Zenodo data](https://doi.org/10.5281/zenodo.25252652) · [By seed](source-data/Table-S16-by-seed.csv) · [Paired contrasts](source-data/Table-S16-paired.csv) · [Reanalysis](source-data/verify_v6.py)
+
+Each workflow used the same 1,396 prepared complexes at seeds 20261201, 20261202 and 20261203. The 4,188 attempts per method retain missing predictions as failures. A Top1 hit requires heavy-atom RMSD ≤2 Å for the first-ranked pose. Joint success also requires all 22 PoseBusters checks.
+
+| Known-pocket workflow | Top1 | Joint |
+|---|---:|---:|
+| Apex+ | 2,835 (67.69%) | 2,718 (64.90%) |
+| Standard Apex | 2,704 (64.57%) | 2,580 (61.60%) |
+| Stand-alone GNINA 1.3.3 at 32/132 | 2,594 (61.94%) | 2,491 (59.48%) |
+| DiffDock-Pocket RL++ | 2,430 (58.02%) | 2,316 (55.30%) |
+
+The two additional GNINA runs extend the original run at seed 20261201. Count that first seed once. Apex+ had 566 gains and 325 losses against GNINA for Top1. The paired difference was 5.75 percentage points (95% receptor-cluster interval, 3.88 to 7.62). For joint success it was 5.42 points (3.51 to 7.33). The [restricted analysis](source-data/EARLY-GROUPS-EXCLUDED.csv) leaves 927 complexes after excluding the earlier groups. Its crossed interval for joint success includes zero. Hardware and computational budgets differed.
+
+In a separate [four-core, 240-second experiment](source-data/Table-3.csv), standard Apex and stand-alone GNINA achieved joint success on 863 and 809 of 1,396 complexes, respectively. This CPU comparison used one attempt per complex. GNINA reached the deadline in 57 cases.
+
+The [R5 archive](https://doi.org/10.5281/zenodo.25234285) preserves the earlier single-run GNINA comparison. The [software record](https://doi.org/10.5281/zenodo.25163148) retains its separate access terms.
+
 ## Repeating the study
 
-[Reader checks v2.1](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r5/Apex-R4-checks-v2.1.zip) · [Setup and timings](r4-checks/READ-FIRST.md) · [CNN control](r4-checks/CONTROL.md) · [Recorded scores](r4-checks/cnn-check.csv)
+[Reader checks v2.2](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r6/Apex-R4-checks-v2.2.zip) · [Setup and timings](r4-checks/READ-FIRST.md) · [CNN control](r4-checks/CONTROL.md) · [Recorded scores](r4-checks/cnn-check.csv)
 
-The reader checks supplement the original R4 numerical archive. For the Zenodo kit, extract the checks in the same study directory and read the setup notes first. To verify the nine Table 1 timing rows from this checkout, run `python r4-checks/table1_time.py` in the repository root.
+The v2.2 addendum retains the R4 controls and updates the timing script for V6. For the Zenodo kit, extract the checks in the same study directory and read the setup notes first. To verify the ten Table 1 timing rows from this checkout, run `python r4-checks/table1_time.py` in the repository root.
 
 In the 10GW replay, the same pose ranked first, but the full ranking changed. With the three CNNs fixed, restoring the historical polar hydrogen positions and grid centers brought the scores of all 133 matched poses within 0.00001 of their archived scores. This test excludes the ten KITE2 proposals that changed coordinates. It covers one complex and one seed.
 
@@ -69,7 +88,7 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 
 ## Data and software access
 
-The [Zenodo data record](https://doi.org/10.5281/zenodo.25234285) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
+The [Zenodo data record](https://doi.org/10.5281/zenodo.25252652) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
 
 ## Versions and reuse
 

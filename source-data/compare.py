@@ -1,4 +1,4 @@
-"""Check the 17 matched docking comparisons from paired binary outcomes."""
+"""Check the 21 matched docking comparisons from paired binary outcomes."""
 from pathlib import Path
 import csv
 import numpy as np
@@ -6,8 +6,8 @@ def read(name):
  with Path(__file__).with_name(name).open(encoding='utf-8-sig') as f:return list(csv.DictReader(f))
 pairs=read('contrasts.csv');ref=read('Matched-effects.csv')
 groups={x:i for i,x in enumerate(sorted({r['cluster'] for r in pairs}))}
-assert len(ref)==17 and len(groups)==923
-v=np.zeros((923,17,2),dtype=int);counts=np.zeros((17,4),dtype=int)
+assert len(ref)==21 and len(groups)==923
+v=np.zeros((923,21,2),dtype=int);counts=np.zeros((21,4),dtype=int)
 for r in pairs:
  j=int(r['comparison'])-1;a,b=int(r['left']),int(r['right'])
  v[groups[r['cluster']],j]+=[a-b,1];counts[j]+=[a,b,int(a>b),int(a<b)]
