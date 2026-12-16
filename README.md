@@ -35,7 +35,7 @@ The two additional GNINA runs extend the original run at seed 20261201. Count th
 
 In a separate [four-core, 240-second experiment](source-data/Table-3.csv), standard Apex and stand-alone GNINA achieved joint success on 863 and 809 of 1,396 complexes, respectively. This CPU comparison used one attempt per complex. GNINA reached the deadline in 57 cases.
 
-The [R5 archive](https://zenodo.org/records/25234285) preserves the earlier single-run GNINA comparison. The [software record](https://zenodo.org/records/25163148) retains its separate access terms.
+The [R5 archive](https://zenodo.org/records/25234285) preserves the earlier single-run GNINA comparison. The [software record](https://zenodo.org/records/25163148) provides the archived replication builds without an access request.
 
 ## Repeating the study
 
@@ -100,7 +100,7 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 
 ## Data and software access
 
-The [Zenodo data record](https://doi.org/10.5281/zenodo.25252652) is public. The [KITE Apex and Apex+ source](https://github.com/zduzgun/kite-suite/tree/main/apex) is available under Apache-2.0 for the author’s code. Third-party software, weights and data retain their own terms. The [historical software record](https://doi.org/10.5281/zenodo.25163148) restricts access to archived executables and input specifications. Contact zekeriya.duzgun@giresun.edu.tr for archive access. The numerical checks here run without the executables.
+The [Zenodo data record](https://doi.org/10.5281/zenodo.25252652) is public. The [KITE Apex and Apex+ source](https://github.com/zduzgun/kite-suite/tree/main/apex) is available under Apache-2.0 for the author’s code. Third-party software, weights and data retain their own terms. The [software archive](https://doi.org/10.5281/zenodo.25163148) is open. Its additional Apache-2.0 grant covers the author’s archived KITE executables. See the [download and replay guide](PUBLIC-REPLAY.md) for checksums, setup and historical licensing notes. The numerical checks here run without the executables.
 
 ## Versions and reuse
 
@@ -119,7 +119,7 @@ kite-apex-benchmark is available under the [Apache License, Version 2.0](LICENSE
 
 Third-party software, model weights, datasets, and other materials retain their respective upstream licenses. See [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component-level details.
 
-> **Note on Software Deposits:** Existing Zenodo deposit `10.5281/zenodo.25163148` reflects the archived `v2026.12.14-r4` record and is not retroactively altered; prospective `KITE Apex` engine source releases are prepared separately under `Apache-2.0`.
+The [Zenodo grant](https://doi.org/10.5281/zenodo.25163148) of 16 December 2026 applies to the original, unchanged files. Older academic-only wording inside those files does not limit that grant for author-controlled KITE code.
 
 ### Citation
 
