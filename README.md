@@ -6,9 +6,21 @@
 
 This repository accompanies *Complementary Pose Sampling Reveals a Ranking Bottleneck in Protein–Ligand Docking with KITE Apex and Apex+* by Zekeriya Düzgün, Giresun University. It contains the F_Bench records and Python code for reanalysis. The release version identifies the dataset. This public repository includes 18 SAM query records for the geometry audit. Docking engines, trained weights, prepared receptors and pose libraries are separate.
 
+## Graphical abstract · 16 December 2026
+
+[![Known-pocket success rates for Apex, Apex+ and GNINA](graphical-abstract/Graphical-abstract.png)](graphical-abstract/Graphical-abstract.pdf)
+
+[Download the graphic, data and verification script](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r6/Graphical-abstract-V6.zip) · [SHA-256](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r6/Graphical-abstract-V6.zip.sha256)
+
+[Counts by seed](graphical-abstract/rates.csv) · [Paired comparisons](graphical-abstract/vs-GNINA.csv) · [Verification guide](graphical-abstract/README.md)
+
+Across 4,188 attempts per method, a near-native pose appeared in 3,734 pools for Apex (89.16%), 3,839 for Apex+ (91.67%) and 3,718 for stand-alone GNINA 32/132 (88.78%). Apex+ exceeded GNINA by 2.89 percentage points for pool success and 5.75 points for Top1. Both measures use heavy-atom RMSD ≤2 Å without a PoseBusters requirement. The 95 missing Apex+ rankings count as failures. Computing budgets differed.
+
+OpenAI Codex generated the schematic and formatted the results in Python. The ligand and pocket are illustrative.
+
 ## Three matched seeds in V6
 
-[Zenodo data](https://doi.org/10.5281/zenodo.25252652) · [By seed](source-data/Table-S16-by-seed.csv) · [Paired contrasts](source-data/Table-S16-paired.csv) · [Reanalysis](source-data/verify_v6.py)
+[Zenodo data](https://zenodo.org/records/25252652) · [By seed](source-data/Table-S16-by-seed.csv) · [Paired contrasts](source-data/Table-S16-paired.csv) · [Reanalysis](source-data/verify_v6.py)
 
 Each workflow used the same 1,396 prepared complexes at seeds 20261201, 20261202 and 20261203. The 4,188 attempts per method retain missing predictions as failures. A Top1 hit requires heavy-atom RMSD ≤2 Å for the first-ranked pose. Joint success also requires all 22 PoseBusters checks.
 
@@ -23,7 +35,7 @@ The two additional GNINA runs extend the original run at seed 20261201. Count th
 
 In a separate [four-core, 240-second experiment](source-data/Table-3.csv), standard Apex and stand-alone GNINA achieved joint success on 863 and 809 of 1,396 complexes, respectively. This CPU comparison used one attempt per complex. GNINA reached the deadline in 57 cases.
 
-The [R5 archive](https://doi.org/10.5281/zenodo.25234285) preserves the earlier single-run GNINA comparison. The [software record](https://doi.org/10.5281/zenodo.25163148) retains its separate access terms.
+The [R5 archive](https://zenodo.org/records/25234285) preserves the earlier single-run GNINA comparison. The [software record](https://zenodo.org/records/25163148) retains its separate access terms.
 
 ## Repeating the study
 
@@ -88,7 +100,7 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 
 ## Data and software access
 
-The [Zenodo data record](https://doi.org/10.5281/zenodo.25252652) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
+The [Zenodo data record](https://zenodo.org/records/25252652) is public. The [software record](https://zenodo.org/records/25163148) has restricted files. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
 
 ## Versions and reuse
 
@@ -122,3 +134,7 @@ Optional enterprise support, custom integrations, and managed deployment service
 ### Trademark
 
 The Apache-2.0 software license does not grant rights to use `KITE`, `KITE Studio`, `KITE Apex`, `KITE Affinity`, or `AssayHub` names, logos, or branding beyond reasonable nominative attribution permitted by applicable law and Section 6 of the license. See [`TRADEMARK_POLICY.md`](TRADEMARK_POLICY.md).
+
+## Acknowledgments
+
+The author thanks the Barcelona Supercomputing Center (MareNostrum 5) and TÜBİTAK ULAKBİM (TRUBA) for computing resources, Google for complimentary access to Antigravity Ultra during software development and Anthropic for complimentary access to Claude. The study received no dedicated project funding.

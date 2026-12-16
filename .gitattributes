@@ -6,3 +6,4 @@ source-data/*.py -text
 comparators/*.csv -text
 requirements-plots.txt text eol=lf
 ANALYSIS-SHA256.txt text eol=lf
+graphical-abstract/** -text
