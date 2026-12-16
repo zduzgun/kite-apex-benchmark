@@ -39,7 +39,7 @@ On Windows use .venv\Scripts\python.exe in place of python after creating the en
 
 The archived pose check covers CPU, MN5 and Apex+ rankings. Comparator outcome tables are not complete archives of comparator poses. Regenerating the full study also needs authorized reference collections, unchanged upstream structures, software and weights. R4 preserves the observed failures. The diagnostic SAM intervention is separate from the original campaigns. The paired pilot covers 9BKS and 9PRG only. A new trial on a different GPU can change pose order or coordinates. Report the complete attempted denominator and keep the original measurements separate.
 
-The [Zenodo data record](https://doi.org/10.5281/zenodo.25252652) is public. The [software record](https://doi.org/10.5281/zenodo.25163148) has restricted files. The restricted software is free for noncommercial academic use under the supplied terms. No engine source is supplied.
+The [Zenodo data record](https://doi.org/10.5281/zenodo.25252652) is public. The [KITE Apex and Apex+ source](https://github.com/zduzgun/kite-suite/tree/main/apex) is available under Apache-2.0 for the author’s code. Third-party software, weights and data retain their own terms. The [historical software record](https://doi.org/10.5281/zenodo.25163148) restricts access to archived executables and input specifications. Contact zekeriya.duzgun@giresun.edu.tr for archive access. The numerical checks here run without the executables.
 
 ## Graphical abstract update
 

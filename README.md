@@ -2,7 +2,7 @@
 
 **How often does a docking search find a near-native pose that the scoring function fails to rank first?** In 1,030 of 1,484 first-pose misses with standard Apex (69.4%), the candidate pool already contained a pose within 2 Å of the crystal pose.
 
-[Download the numerical supplement](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r6/Source-Data.zip) · [File guide](source-data/README.txt) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
+[Docking source](https://github.com/zduzgun/kite-suite/tree/main/apex) · [Download the numerical supplement](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r6/Source-Data.zip) · [File guide](source-data/README.txt) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
 
 This repository accompanies *Complementary Pose Sampling Reveals a Ranking Bottleneck in Protein–Ligand Docking with KITE Apex and Apex+* by Zekeriya Düzgün, Giresun University. It contains the F_Bench records and Python code for reanalysis. The release version identifies the dataset. This public repository includes 18 SAM query records for the geometry audit. Docking engines, trained weights, prepared receptors and pose libraries are separate.
 
@@ -100,7 +100,7 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 
 ## Data and software access
 
-The [Zenodo data record](https://zenodo.org/records/25252652) is public. The [software record](https://zenodo.org/records/25163148) has restricted files. For noncommercial academic access contact zekeriya.duzgun@giresun.edu.tr. Third-party packages, weights and reference collections have separate terms. The public numerical checks do not require those deposits. No proprietary engine source code is included.
+The [Zenodo data record](https://doi.org/10.5281/zenodo.25252652) is public. The [KITE Apex and Apex+ source](https://github.com/zduzgun/kite-suite/tree/main/apex) is available under Apache-2.0 for the author’s code. Third-party software, weights and data retain their own terms. The [historical software record](https://doi.org/10.5281/zenodo.25163148) restricts access to archived executables and input specifications. Contact zekeriya.duzgun@giresun.edu.tr for archive access. The numerical checks here run without the executables.
 
 ## Versions and reuse
 
@@ -115,7 +115,7 @@ Original numerical data and documentation are licensed under [CC BY 4.0](LICENSE
 
 ### License
 
-kite-apex-benchmark is prepared for release under the [Apache License, Version 2.0](LICENSE) (`SPDX-License-Identifier: Apache-2.0`). The license permits academic and commercial use, modification, and redistribution subject to its terms.
+kite-apex-benchmark is available under the [Apache License, Version 2.0](LICENSE) (`SPDX-License-Identifier: Apache-2.0`). The license permits academic and commercial use, modification, and redistribution subject to its terms.
 
 Third-party software, model weights, datasets, and other materials retain their respective upstream licenses. See [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component-level details.
 
