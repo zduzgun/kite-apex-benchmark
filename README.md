@@ -18,6 +18,16 @@ Across 4,188 attempts per method, a near-native pose appeared in 3,734 pools for
 
 OpenAI Codex generated the schematic and formatted the results in Python. The ligand and pocket are illustrative.
 
+## How Apex and Apex+ rank poses
+
+[![Scheme 1. Apex+ runs KITE2 first and adds its accepted poses last.](scheme-1/Scheme-1.png)](scheme-1/Scheme-1.pdf)
+
+**Scheme 1. Pose generation and ranking in KITE Apex and Apex+.** Apex and Apex+ use four built-in generators to search the same pocket. Apex+ first runs KITE2 externally. If KITE2 fails or no pose passes its chemical filters, Apex+ stops without a ranking. Otherwise, Apex+ appends the accepted KITE2 poses to the pool after the four searches. All three GNINA networks score every pooled pose, including duplicates from different generators.
+
+Poses are ranked by decreasing mean probability across the three networks. Exact ties retain the original pool order.
+
+[Download Scheme 1 (PDF)](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r6/Scheme-1.pdf) · [SHA-256](https://github.com/zduzgun/kite-apex-benchmark/releases/download/v2026.12.15-r6/Scheme-1.pdf.sha256) · [V6 dataset](https://zenodo.org/records/25252652) · [All versions](https://doi.org/10.5281/zenodo.25160839)
+
 ## Three matched seeds in V6
 
 [Zenodo data](https://zenodo.org/records/25252652) · [By seed](source-data/Table-S16-by-seed.csv) · [Paired contrasts](source-data/Table-S16-paired.csv) · [Reanalysis](source-data/verify_v6.py)
@@ -70,7 +80,7 @@ The [selection manifest](source-data/Selection.csv) lists 1,515 complexes. Three
 
 The table resamples 923 receptor clusters. Independently resampling receptor clusters and ligand codes gave intervals of −0.06 to 6.01 points for first-pose recovery and 0.19 to 6.08 for joint success. In the 927 complexes outside both early groups the corresponding intervals included zero for both outcomes. This subset does not constitute an external validation.
 
-[Apex](source-data/MN5.csv) pools candidates from KITE3, KITE-GA, QVina2.1 and GNINA. Three GNINA networks rank the poses. The 15 nonempty combinations of those generators account for 62,820 runs. Apex+ also accepts candidates from a separate KITE2 installation. The two complete implementations used different computing arrangements.
+The [15 nonempty combinations](source-data/MN5.csv) of KITE3, QVina2.1, GNINA and KITE-GA account for 62,820 runs. The two complete implementations used different computing arrangements.
 
 In a separate [replay](source-data/Masked.csv), removing KITE2 candidates preserved all remaining scores. Keeping KITE2 candidates increased first-pose recovery by 4.42 percentage points across 4,093 returned rankings. The other 95 attempts had no ranking. The full comparison above includes them. See [paired estimates](source-data/Effects.csv) for all denominators.
 
@@ -100,7 +110,7 @@ On Windows, use `py -3` in place of `python` if needed. The runner checks the SH
 
 ## Data and software access
 
-The [Zenodo data record](https://doi.org/10.5281/zenodo.25252652) is public. The [KITE Apex and Apex+ source](https://github.com/zduzgun/kite-suite/tree/main/apex) is available under Apache-2.0 for the author’s code. Third-party software, weights and data retain their own terms. The [software archive](https://doi.org/10.5281/zenodo.25163148) is open. Its additional Apache-2.0 grant covers the author’s archived KITE executables. See the [download and replay guide](PUBLIC-REPLAY.md) for checksums, setup and historical licensing notes. The numerical checks here run without the executables.
+The [Zenodo data record](https://zenodo.org/records/25252652) is public. The [KITE Apex and Apex+ source](https://github.com/zduzgun/kite-suite/tree/main/apex) is available under Apache-2.0 for the author’s code. Third-party software, weights and data retain their own terms. The [software archive](https://doi.org/10.5281/zenodo.25163148) is open. Its additional Apache-2.0 grant covers the author’s archived KITE executables. See the [download and replay guide](PUBLIC-REPLAY.md) for checksums, setup and historical licensing notes. The numerical checks here run without the executables.
 
 ## Versions and reuse
 

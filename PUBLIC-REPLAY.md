@@ -1,6 +1,6 @@
 # Replaying the Apex benchmark from public files
 
-Use the [R6 data](https://doi.org/10.5281/zenodo.25252652) with the [replication software](https://doi.org/10.5281/zenodo.25163148). No login or access request is needed. Start in an empty Linux x86-64 directory with Python 3.11 or newer, uv, tar and coreutils. Keep the repository outside the analysis directory.
+Use the [R6 data](https://zenodo.org/records/25252652) with the [replication software](https://doi.org/10.5281/zenodo.25163148). No login or access request is needed. Start in an empty Linux x86-64 directory with Python 3.11 or newer, uv, tar and coreutils. Keep the repository outside the analysis directory.
 
 ## 1. Download and verify
 
