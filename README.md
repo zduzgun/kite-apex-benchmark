@@ -16,9 +16,9 @@ For Boltz-2, only compare the [1,096 complexes](V7-boltz-inclusion.csv) with thr
 
 ## Versions and reuse
 
-- [V7 workflow and data dictionary](V7-protocol.md) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25160839)
+- [V7 workflow and data dictionary](V7-protocol.md) · [V7 dataset](https://doi.org/10.5281/zenodo.25524837) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25160839)
 - [Historical V6 documentation and analyses](https://github.com/zduzgun/kite-apex-benchmark/tree/026c1e6d09b9b5a05ae140e68c41b9502687d9a7) · [V6 dataset](https://doi.org/10.5281/zenodo.25252652). V6 counted the 95 missing rankings as failures. Root-level historical analyses, checksums and source tables are retained for reproduction. Use the versioned archive for V7.
-- [KITE Suite](https://github.com/zduzgun/kite-suite) · [Historical software](https://doi.org/10.5281/zenodo.25163148). The V7 control executable is identified by hash and is not included in the historical software deposit.
+- KITE Suite is currently private. The public numerical comparison is independent of repository access. [Historical software](https://doi.org/10.5281/zenodo.25163148). The V7 control executable is identified by hash and is not included in the historical software deposit.
 - Original benchmark data and documentation are available under [CC BY 4.0](LICENSE-DATA.md). The repository includes derived numerical results, analysis scripts and figures. Model weights, raw pose libraries and private validation packages are excluded.
 
 ## License, Commercial Use, Citation & Trademark
