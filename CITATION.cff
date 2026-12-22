@@ -1,17 +1,17 @@
 cff-version: 1.2.0
 type: dataset
-message: "Please cite the dataset version used for your analysis."
+message: "Cite the version you used. The DOI given here identifies the F_Bench series."
 title: "F_Bench: Benchmark data and reproducible analyses for KITE Apex and Apex+"
 authors:
   - family-names: Düzgün
     given-names: Zekeriya
     orcid: "https://orcid.org/0000-0001-6420-6292"
     affiliation: "Department of Medical Biology, Faculty of Medicine, Giresun University, Giresun, Türkiye"
-version: "2026.12.15-r6"
-doi: "10.5281/zenodo.25252652"
-date-released: 2026-12-15
+version: "2026.12.22-r7"
+doi: "10.5281/zenodo.25160839"
+date-released: 2026-12-22
 repository-code: "https://github.com/zduzgun/kite-apex-benchmark"
-url: "https://github.com/zduzgun/kite-apex-benchmark/releases/tag/v2026.12.15-r6"
+url: "https://github.com/zduzgun/kite-apex-benchmark/blob/main/README.md"
 license:
   - CC-BY-4.0
   - Apache-2.0

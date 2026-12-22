@@ -1,0 +1,30 @@
+{
+  "scope": "V7 numerical verification. Both Linux executables were rehashed against the MN5 run manifest on 22 December 2026. Executables are not included.",
+  "engine": "kite-control",
+  "control_version": "1.0.0-rc.3.v6control.4",
+  "fallback_version": "1.0.0-alpha.5.standalone.1",
+  "fallback_on": [
+    "E_NO_VALID_SAMPLE",
+    "E_RES_NUMBERING"
+  ],
+  "seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "pinned_sha256": {
+    "kite-control": "bf3a86c5dc29e9f2ae65a1f8dde275d457cf4bb88074a7188e22ceb5f057e1af",
+    "kite-apex": "139af44c84ad1cd992c992a2b7ed8af5e73d3ec079be5c118efe101c3be30216"
+  },
+  "v6_git": "026c1e6d09b9b5a05ae140e68c41b9502687d9a7",
+  "data_sha256": {
+    "boltz-inclusion.csv": "bb41d1d616351b07d7128281b796a6994d96cc7e5295156aea6f4dd6bde768f1",
+    "contrasts.csv": "dc97121f75f3244c527f717aa564c500170e92951d84f5f14f1644b3a35bd7b7",
+    "control-run.csv": "b04f8052f2d75c6987b94cfecddd37944481aa2b0315ffdc74e1df98d6b12b22",
+    "full-4188.csv": "31a50b853f7968287a183d6ce66e3afd442bbbd8579d79467359c1e8dc0a7e3a",
+    "matched-3288.csv": "214d3049afae04a8927388311819578812d30fbfa4f5487bd43a1257c3fa4b9f",
+    "summary.csv": "71a50c655b8a00c9aef1c1babbc391ac074d594810ce1024bcbcd794f15cb327"
+  },
+  "mn5_result_sha256": "9b04498062bee0bb9c1634d6273da54aa91646cf509cfd0ed5b1f4324dd77f60",
+  "original_checked_csv_sha256": "44d520bbbbadd9ecace7914c3e77604ce93267c7b7d5beb3008b9c1593006b2c"
+}
